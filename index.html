@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шпаргалка оперативника: УК РФ и КоАП РФ</title>
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0b1220; --panel:#0e1628; --panel2:#111c33;
+    --line:#1d2b4a; --text:#dfe7f5; --muted:#7f92b5; --accent:#3b82f6; --accent2:#60a5fa;
+    --worst:#ef4444; --hard:#f59e0b; --mid:#eab308; --light:#22c55e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#05080f 0%,#070b14 40%,#0a1226 100%);color:var(--text);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55;min-height:100vh}
+  header{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:12px 16px}
+  .top{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .brand{font-weight:800;font-size:1.05rem;letter-spacing:.4px;white-space:nowrap}
+  .brand span{color:var(--accent2)}
+  nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:8px;border:1px solid transparent;font-size:.9rem;transition:.15s}
+  nav a:hover{color:var(--text);border-color:var(--line);background:var(--panel)}
+  nav a.active{color:#fff;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);border-color:#2f5cc0}
+  .hero{max-width:1200px;margin:28px auto 8px;padding:0 16px}
+  h1{font-size:clamp(1.4rem,4vw,2.1rem);margin:0 0 8px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:.95rem;max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .badge{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+  .toolbar{max-width:1200px;margin:20px auto 6px;padding:0 16px;position:sticky;top:56px;z-index:40}
+  .search-wrap{position:relative}
+  #q{width:100%;padding:13px 44px 13px 16px;font-size:1rem;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);outline:none;transition:.15s}
+  #q:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+  .search-wrap .hint{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.78rem}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{cursor:pointer;user-select:none;font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--panel);transition:.15s}
+  .chip:hover{color:var(--text)}
+  .chip.on{color:#fff;border-color:transparent}
+  .chip.on.c-worst{background:var(--worst)} .chip.on.c-hard{background:var(--hard);color:#1c1206}
+  .chip.on.c-mid{background:var(--mid);color:#1c1503} .chip.on.c-light{background:var(--light);color:#04250f}
+  .chip.on.c-all{background:var(--accent)}
+  .wrap{max-width:1200px;margin:0 auto;padding:10px 16px 60px}
+  .section-title{display:flex;align-items:center;gap:12px;margin:34px 0 6px}
+  .section-title h2{margin:0;font-size:1.25rem;letter-spacing:.3px}
+  .section-title .count{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .section-title .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  details.group{margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+  details.group summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:10px;font-weight:600}
+  details.group summary::-webkit-details-marker{display:none}
+  details.group summary .arrow{transition:.2s;color:var(--accent2)}
+  details.group[open] summary .arrow{transform:rotate(90deg)}
+  details.group summary .n{margin-left:auto;font-size:.78rem;color:var(--muted)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;padding:4px 16px 16px}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;transition:.15s}
+  .card:hover{border-color:#2c437a;transform:translateY(-2px)}
+  .card .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .card .num{font-weight:800;color:var(--accent2);font-size:1.02rem;white-space:nowrap}
+  .card .title{font-weight:600}
+  .tag{font-size:.7rem;padding:2px 9px;border-radius:999px;white-space:nowrap;font-weight:600;margin-left:auto}
+  .cat-worst{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
+  .cat-hard{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.45)}
+  .cat-mid{background:rgba(234,179,8,.13);color:#fde68a;border:1px solid rgba(234,179,8,.4)}
+  .cat-light{background:rgba(34,197,94,.13);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+  .card p{margin:8px 0 0;font-size:.9rem;color:#b9c6de}
+  .card .san{margin-top:10px;font-size:.85rem;padding:8px 10px;border-radius:8px;background:rgba(59,130,246,.08);
+    border:1px solid rgba(59,130,246,.25);color:#cfe0ff}
+  .card .san b{color:var(--accent2)}
+  .card .who{margin-top:6px;font-size:.8rem;color:var(--muted)}
+  .card .who b{color:#9fb4d8;font-weight:600}
+  .stars{color:#fbbf24;letter-spacing:2px;font-size:.8rem}
+  .card .when{margin-top:8px;font-size:.83rem;color:var(--muted)}
+  .card .when b{color:#9fb4d8;font-weight:600}
+  table.cases{width:100%;border-collapse:collapse;font-size:.88rem}
+  table.cases th{position:sticky;top:0;text-align:left;background:var(--panel2);color:var(--muted);
+    font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.cases td{padding:10px 12px;border-bottom:1px solid rgba(29,43,74,.55);vertical-align:top}
+  table.cases tr:hover td{background:rgba(59,130,246,.05)}
+  td.no{color:var(--muted);width:36px} td.art{color:var(--accent2);font-weight:600;white-space:nowrap}
+  td.com{color:var(--muted);font-size:.83rem}
+  .empty{display:none;text-align:center;color:var(--muted);padding:60px 0}
+  .empty.show{display:block}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 16px;text-align:center;color:var(--muted);font-size:.82rem}
+  footer b{color:#9fb4d8}
+  mark{background:rgba(59,130,246,.35);color:#fff;border-radius:3px;padding:0 2px}
+  @media(max-width:640px){ nav a{padding:6px 10px;font-size:.82rem} .cards{grid-template-columns:1fr} .toolbar{top:52px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand">ШПАРГАЛКА <span>ОПЕРАТИВНИКА</span></div>
+    <nav>
+      <a href="#uk" class="active">УК РФ</a>
+      <a href="#koap">КоАП РФ</a>
+      <a href="#cases">Частые случаи</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>УК РФ и КоАП РФ — <em>быстрая шпаргалка</em></h1>
+  <div class="sub">Статьи оперативного профиля: суть простыми словами, максимальные санкции и типовые ситуации.
+    Поиск по номеру статьи — «ст. 105», «20.1», «228.1». ПДД (гл. 12 КоАП) намеренно исключены — профиль оперативного сотрудника.</div>
+  <div class="badges">
+    <div class="badge">Актуальность: 06.12.2026 · поправки 2025–2026 учтены</div>
+    <div class="badge">Шпаргалка ориентировочная: санкции — максимум по верхним частям</div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Поиск: номер статьи, слово, ситуация… (например: 228, взятка, побои)" autocomplete="off">
+    <div class="hint">Ctrl+F не нужен</div>
+  </div>
+  <div class="filters" id="filters">
+    <span class="chip on c-all" data-cat="all">Все категории</span>
+    <span class="chip c-worst" data-cat="Особо тяжкое">Особо тяжкое</span>
+    <span class="chip c-hard" data-cat="Тяжкое">Тяжкое</span>
+    <span class="chip c-mid" data-cat="Средней тяжести">Средней тяжести</span>
+    <span class="chip c-light" data-cat="Небольшой тяжести">Небольшой тяжести</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="section-title" id="uk"><h2>УК РФ</h2><span class="count" id="cnt-uk"></span><div class="rule"></div></div>
+  <div id="uk-groups"></div>
+
+  <div class="section-title" id="koap"><h2>КоАП РФ</h2><span class="count" id="cnt-koap"></span><div class="rule"></div></div>
+  <div id="koap-groups"></div>
+
+  <div class="section-title" id="cases"><h2>Частые случаи</h2><span class="count" id="cnt-cases"></span><div class="rule"></div></div>
+  <p class="sub" style="margin:0 2px 10px">Ситуация → статьи → комментарий. Ищи по ключевому слову в поиске выше.</p>
+  <div id="cases-groups"></div>
+
+  <div class="empty" id="empty">Ничего не найдено. Попробуй другой запрос — например, «158», «сбыт», «задержание».</div>
+</div>
+
+<footer>
+  <b>Шпаргалка оперативника</b> · актуальность 06.12.2026 · суть — упрощение нормы, санкции — максимум по верхним частям.<br>
+  Материал носит справочный характер и не заменяет текст закона и консультацию юриста.
+</footer>
+
+<script>
+const DATA = {"updated": "06.12.2026", "uk": [{"n": "ст. 105", "g": "Убийства", "t": "Умышленное убийство", "s": "Умышленно лишил человека жизни", "san": "До пожизненного (ч. 2)", "cat": "Особо тяжкое", "fr": "★★★", "when": "Бытовая драка с фатальным исходом; заказное"}, {"n": "ст. 109", "g": "Убийства", "t": "Смерть по неосторожности", "s": "Смерть без умысла — неаккуратность", "san": "До 2 лет (ч. 2 — до 4)", "cat": "Небольшой тяжести", "fr": "★★", "when": "Смерть в драке без умысла убить"}, {"n": "ст. 111", "g": "Травмы и побои", "t": "Тяжкий вред здоровью", "s": "Вред, опасный для жизни: потеря органа, обезображивание", "san": "До 12 лет (ч. 4, смерть — до 15)", "cat": "Тяжкое", "fr": "★★★", "when": "Перелом черепа, потеря глаза в драке"}, {"n": "ст. 112", "g": "Травмы и побои", "t": "Средний вред здоровью", "s": "Длительное расстройство здоровья", "san": "До 5 лет", "cat": "Средней тяжести", "fr": "★★★", "when": "Перелом руки или ноги"}, {"n": "ст. 115", "g": "Травмы и побои", "t": "Лёгкий вред здоровью", "s": "Кратковременное расстройство здоровья", "san": "Штраф до 40 тыс., арест", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Синяки, ушибы, рассечения"}, {"n": "ст. 116", "g": "Травмы и побои", "t": "Побои (мотивированные)", "s": "Насилие из хулиганских мотивов или по ненависти", "san": "Обязательные работы, арест", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Удары без травм по национальному мотиву"}, {"n": "ст. 116.1", "g": "Травмы и побои", "t": "Повторные побои", "s": "Побои от наказанного по КоАП 6.1.1", "san": "Штраф до 40 тыс., обязательные работы", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Систематическое домашнее насилие"}, {"n": "ст. 117", "g": "Травмы и побои", "t": "Истязание", "s": "Систематические побои и издевательства", "san": "До 7 лет (ч. 2 — до 12)", "cat": "Средней тяжести", "fr": "★★", "when": "Многолетние побои в семье"}, {"n": "ст. 118", "g": "Травмы и побои", "t": "Тяжкий вред по неосторожности", "s": "Тяжкий вред без умысла", "san": "До 2 лет", "cat": "Небольшой тяжести", "fr": "★★", "when": "Падение после толчка"}, {"n": "ст. 119", "g": "Травмы и побои", "t": "Угроза убийством", "s": "Реальная угроза лишить жизни", "san": "До 2 лет", "cat": "Небольшой тяжести", "fr": "★★★", "when": "«Убью» с приставленным ножом"}, {"n": "ст. 131", "g": "Сексуальные преступления", "t": "Изнасилование", "s": "Половое сношение с насилием или угрозой", "san": "До 15 лет (ч. 4 — до 20)", "cat": "Особо тяжкое", "fr": "★★", "when": "Нападение, сопряжённое с насилием"}, {"n": "ст. 132", "g": "Сексуальные преступления", "t": "Насильственные действия", "s": "Иные насильственные действия сексуального характера", "san": "До 20 лет (ч. 4)", "cat": "Особо тяжкое", "fr": "★★", "when": "Аналогично ст. 131"}, {"n": "ст. 126", "g": "Похищения и свобода", "t": "Похищение человека", "s": "Захват и перемещение против воли", "san": "До 5 лет (ч. 2 — до 12)", "cat": "Тяжкое", "fr": "★★", "when": "Похищение ради выкупа"}, {"n": "ст. 127", "g": "Похищения и свобода", "t": "Незаконное лишение свободы", "s": "Удержание без перемещения", "san": "До 2 лет (ч. 2 — до 5)", "cat": "Небольшой тяжести", "fr": "★★", "when": "Заперли в квартире"}, {"n": "ст. 139", "g": "Похищения и свобода", "t": "Неприкосновенность жилища", "s": "Проникновение в жильё против воли", "san": "Штраф до 40 тыс. (ч. 2 — до 3 лет)", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Проникновение в квартиру без согласия"}, {"n": "ст. 137", "g": "Похищения и свобода", "t": "Нарушение частной жизни", "s": "Сбор и распространение личных данных", "san": "До 2 лет (ч. 3 — до 5)", "cat": "Небольшой тяжести", "fr": "★★", "when": "Слив переписки, слежка"}, {"n": "ст. 158", "g": "Кражи и хищения", "t": "Кража", "s": "Тайное хищение чужого", "san": "От штрафа до 10 лет (ч. 3)", "cat": "Тяжкое", "fr": "★★★", "when": "Кража телефона, кража из квартиры"}, {"n": "ст. 159", "g": "Кражи и хищения", "t": "Мошенничество", "s": "Хищение путём обмана или злоупотребления доверием", "san": "От штрафа до 10 лет (ч. 7)", "cat": "Тяжкое", "fr": "★★★", "when": "Обман при сделке, онлайн-схемы"}, {"n": "ст. 160", "g": "Кражи и хищения", "t": "Присвоение и растрата", "s": "Хищение вверенного имущества", "san": "До 10 лет (ч. 4)", "cat": "Тяжкое", "fr": "★★", "when": "Кассир присвоил выручку"}, {"n": "ст. 161", "g": "Кражи и хищения", "t": "Грабёж", "s": "Открытое хищение", "san": "До 7 лет (ч. 2 — до 12)", "cat": "Средней тяжести", "fr": "★★", "when": "Вырвал сумку на глазах у людей"}, {"n": "ст. 162", "g": "Кражи и хищения", "t": "Разбой", "s": "Нападение с насилием ради хищения", "san": "До 8 лет (ч. 4 — до 15)", "cat": "Особо тяжкое", "fr": "★★", "when": "Напали и отняли под угрозой оружия"}, {"n": "ст. 163", "g": "Кражи и хищения", "t": "Вымогательство", "s": "Требование денег под угрозой", "san": "До 7 лет (ч. 3 — до 15)", "cat": "Тяжкое", "fr": "★★", "when": "«Отдай долг, иначе…»"}, {"n": "ст. 166", "g": "Кражи и хищения", "t": "Угон", "s": "Завладение авто без цели хищения", "san": "До 5 лет (ч. 3 — до 12)", "cat": "Средней тяжести", "fr": "★★", "when": "Прокатился на чужой машине"}, {"n": "ст. 167", "g": "Кражи и хищения", "t": "Уничтожение имущества", "s": "Поджог, порча чужого имущества", "san": "До 2 лет (ч. 2 — до 5)", "cat": "Небольшой тяжести", "fr": "★★", "when": "Поджог машины, сарая"}, {"n": "ст. 175", "g": "Кражи и хищения", "t": "Скупка краденного", "s": "Приобретение заведомо добытого преступным путём", "san": "До 5 лет (ч. 2)", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Перекупщик купил краденые телефоны"}, {"n": "ст. 228", "g": "Наркотики", "t": "Хранение и приобретение", "s": "Хранение наркотиков в крупном размере", "san": "До 10 лет (ч. 2)", "cat": "Тяжкое", "fr": "★★★", "when": "Свёрток при личном досмотре"}, {"n": "ст. 228.1", "g": "Наркотики", "t": "Сбыт наркотиков", "s": "Продажа, передача, закладки", "san": "До 20 лет (ч. 5)", "cat": "Особо тяжкое", "fr": "★★★", "when": "«Закладка» в тайнике"}, {"n": "ст. 230", "g": "Наркотики", "t": "Склонение к потреблению", "s": "Вовлечение других в употребление", "san": "До 10 лет (ч. 3 — до 15)", "cat": "Тяжкое", "fr": "★★", "when": "Созывал «партить» подростков"}, {"n": "ст. 232", "g": "Наркотики", "t": "Притон", "s": "Помещение для потребления наркотиков", "san": "До 6 лет (ч. 2 — 3–7)", "cat": "Тяжкое", "fr": "★★", "when": "Квартира, где постоянно курят"}, {"n": "ст. 222", "g": "Оружие", "t": "Оборот оружия", "s": "Покупка, продажа, ношение, хранение", "san": "До 8 лет (ч. 4)", "cat": "Тяжкое", "fr": "★★★", "when": "Нашли «ствол» без разрешения"}, {"n": "ст. 223", "g": "Оружие", "t": "Изготовление оружия", "s": "Самодельное оружие", "san": "До 5 лет (ч. 2)", "cat": "Тяжкое", "fr": "★★", "when": "Самодельный обрез в доме"}, {"n": "ст. 226", "g": "Оружие", "t": "Хищение оружия", "s": "Кража или вымогательство оружия", "san": "До 8 лет (ч. 2 — до 11)", "cat": "Тяжкое", "fr": "★", "when": "Кража из оружейной комнаты"}, {"n": "ст. 205", "g": "Терроризм и хулиганство", "t": "Террористический акт", "s": "Взрыв, поджог, угроза безопасности", "san": "От 10 лет до пожизненного", "cat": "Особо тяжкое", "fr": "★", "when": "Взрыв, поджог с устрашением"}, {"n": "ст. 207", "g": "Терроризм и хулиганство", "t": "Ложное сообщение о теракте", "s": "«Минирование» школы, ТЦ", "san": "До 5 лет (ч. 2 — до 8)", "cat": "Средней тяжести", "fr": "★★", "when": "Звонок о «бомбе» в школу"}, {"n": "ст. 213", "g": "Терроризм и хулиганство", "t": "Хулиганство", "s": "Грубое нарушение порядка с насилием", "san": "До 5 лет (ч. 2 — до 7)", "cat": "Тяжкое", "fr": "★★★", "when": "Драка с применением предметов"}, {"n": "ст. 214", "g": "Терроризм и хулиганство", "t": "Вандализм", "s": "Порча зданий, надписи на памятниках", "san": "До 3 лет", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Осквернение памятника"}, {"n": "ст. 317", "g": "Сопротивление полиции", "t": "Посягательство на сотрудника", "s": "Насилие к сотруднику в связи со службой", "san": "До пожизненного", "cat": "Особо тяжкое", "fr": "★★", "when": "Напал с ножом на наряд"}, {"n": "ст. 318", "g": "Сопротивление полиции", "t": "Насилие к представителю власти", "s": "Удар, толчок сотрудника", "san": "До 5 лет (ч. 2 — до 10)", "cat": "Средней тяжести", "fr": "★★★", "when": "Удар по лицу при задержании"}, {"n": "ст. 319", "g": "Сопротивление полиции", "t": "Оскорбление сотрудника", "s": "Публичное оскорбление полиции", "san": "Штраф до 40 тыс.", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Мат в адрес участкового публично"}, {"n": "ст. 330", "g": "Сопротивление полиции", "t": "Самоуправство", "s": "Действия вопреки порядку с существенным вредом", "san": "До 2 лет (ч. 2 — до 5)", "cat": "Небольшой тяжести", "fr": "★★", "when": "Самовольно выставил вещи из квартиры"}, {"n": "ст. 306", "g": "Правосудие", "t": "Ложный донос", "s": "Заявление о преступлении, которого не было", "san": "До 3 лет (ч. 3 — до 6)", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Написал на соседа «на всякий случай»"}, {"n": "ст. 307", "g": "Правосудие", "t": "Ложные показания", "s": "Ложь свидетеля или эксперта", "san": "До 5 лет (ред. 2025 г. — состав сужен)", "cat": "Средней тяжести", "fr": "★★", "when": "Ложь в суде и на допросах"}, {"n": "ст. 310", "g": "Правосудие", "t": "Разглашение данных следствия", "s": "Слив материалов дела", "san": "До 4 лет", "cat": "Средней тяжести", "fr": "★★", "when": "Опубликовал материалы дела"}, {"n": "ст. 313", "g": "Правосудие", "t": "Побег", "s": "Бегство из-под стражи или колонии", "san": "До 8 лет (ч. 3)", "cat": "Тяжкое", "fr": "★", "when": "Побег из-под конвоя"}, {"n": "ст. 314", "g": "Правосудие", "t": "Уклонение от надзора", "s": "Неявка на учёт, самовольный уход", "san": "До 4 лет (ч. 2)", "cat": "Небольшой тяжести", "fr": "★★", "when": "Не явился на учёт после УДО"}, {"n": "ст. 316", "g": "Правосудие", "t": "Укрывательство", "s": "Сокрытие особо тяжких преступлений", "san": "До 5 лет", "cat": "Средней тяжести", "fr": "★★", "when": "Спрятал вещи друга после убийства"}, {"n": "ст. 285", "g": "Коррупция и должностные", "t": "Злоупотребление полномочиями", "s": "Использование должности во вред службе", "san": "До 10 лет (ч. 3)", "cat": "Тяжкое", "fr": "★★", "when": "Должностное лицо действует из выгоды"}, {"n": "ст. 286", "g": "Коррупция и должностные", "t": "Превышение полномочий", "s": "Явное превышение власти, в т.ч. с насилием", "san": "До 3 лет (ч. 3 — до 10)", "cat": "Средней тяжести", "fr": "★★", "when": "Сотрудник применяет излишнее насилие"}, {"n": "ст. 290", "g": "Коррупция и должностные", "t": "Получение взятки", "s": "Деньги за действия по службе", "san": "До 15 лет (ч. 6)", "cat": "Особо тяжкое", "fr": "★★★", "when": "Инспектор требует деньги за «решение»"}, {"n": "ст. 291", "g": "Коррупция и должностные", "t": "Дача взятки", "s": "Передача денег должностному лицу", "san": "До 15 лет (ч. 5)", "cat": "Особо тяжкое", "fr": "★★", "when": "Предложил «решить вопрос»"}, {"n": "ст. 291.2", "g": "Коррупция и должностные", "t": "Посредничество", "s": "Передача взятки за других", "san": "До 15 лет (ч. 5)", "cat": "Особо тяжкое", "fr": "★★", "when": "«Связной» между взяткодателем и взяткополучателем"}, {"n": "ст. 292", "g": "Коррупция и должностные", "t": "Служебный подлог", "s": "Ложные сведения в служебных документах", "san": "До 4 лет", "cat": "Средней тяжести", "fr": "★★", "when": "Внесение ложных данных в документы"}, {"n": "ст. 327", "g": "Коррупция и должностные", "t": "Подделка документов", "s": "Поддельные справки, печати", "san": "До 2 лет (ч. 3 — до 6)", "cat": "Небольшой тяжести", "fr": "★★", "when": "Поддельная медсправка, «левая» регистрация"}, {"n": "ст. 157", "g": "Семья и алименты", "t": "Неуплата алиментов", "s": "Злостная неуплата после взыскания", "san": "До 2 лет", "cat": "Небольшой тяжести", "fr": "★★★", "when": "Долг по алиментам при систематической неуплате"}], "koap": [{"n": "ст. 5.61", "g": "Оскорбления", "t": "Оскорбление", "s": "Унижение чести и достоинства в неприличной форме", "san": "Штраф: граждане 1–3 тыс., должностные 5–50 тыс.", "who": "Прокуратура", "fr": "★★★", "when": "Мат в общественном месте, оскорбление в сети"}, {"n": "ст. 5.35", "g": "Здоровье и семья", "t": "Неисполнение родительских обязанностей", "s": "Ребёнок без присмотра, жилище в антисанитарии", "san": "Предупреждение или штраф 100–500 руб.", "who": "КДН и ЗП (комиссия по делам несовершеннолетних)", "fr": "★★★", "when": "Неблагополучная семья, ребёнок бродяжничает"}, {"n": "ст. 6.1.1", "g": "Здоровье и семья", "t": "Побои", "s": "Насилие, не причинившее последствий", "san": "Штраф 5–30 тыс., арест 10–15 сут.", "who": "Мировой судья", "fr": "★★★", "when": "Бытовая драка без травм"}, {"n": "ст. 6.9", "g": "Пьяные и наркотики", "t": "Употребление наркотиков", "s": "Употребление без назначения, отказ от обследования", "san": "Штраф 4–5 тыс. или арест до 15 сут.", "who": "Мировой судья (протокол — полиция)", "fr": "★★★", "when": "Нашли следы наркотиков у задержанного"}, {"n": "ст. 20.20", "g": "Пьяные и наркотики", "t": "Распитие в общественном месте", "s": "Пиво, вино на улице, в парке", "san": "Штраф 500–1500 руб.", "who": "Полиция", "fr": "★★★", "when": "Распивает в подъезде или на лавке"}, {"n": "ст. 20.21", "g": "Пьяные и наркотики", "t": "Появление в пьяном виде", "s": "Оскорбляющий облик в общественном месте", "san": "Штраф 500–1500 руб. или арест до 15 сут.", "who": "Мировой судья (протокол — полиция)", "fr": "★★★", "when": "Пьяный лежит на тротуаре, шумит"}, {"n": "ст. 7.27", "g": "Собственность", "t": "Мелкое хищение", "s": "Кража до 2500 руб.", "san": "Штраф до 5-кратной стоимости, арест до 15 сут.", "who": "Мировой судья", "fr": "★★★", "when": "Украл продукты из магазина на 300 руб."}, {"n": "ст. 19.3", "g": "Порядок и сопротивление", "t": "Неповиновение полиции", "s": "Сопротивление законным требованиям", "san": "Штраф 500–1000 руб. или арест до 15 сут.", "who": "Мировой судья", "fr": "★★★", "when": "Схватил за руку при задержании"}, {"n": "ст. 20.1", "g": "Порядок и сопротивление", "t": "Мелкое хулиганство", "s": "Мат, толчки, нарушение порядка", "san": "Штраф 500–1000 руб. или арест до 15 сут.", "who": "Мировой судья", "fr": "★★★", "when": "Драка в баре без пострадавших"}, {"n": "ст. 20.2", "g": "Порядок и сопротивление", "t": "Несанкционированный митинг", "s": "Пикет, шествие без уведомления", "san": "Граждане 10–30 тыс., организаторы до 150 тыс.", "who": "Мировой судья", "fr": "★★", "when": "Пикет без уведомления"}, {"n": "ст. 20.25", "g": "Порядок и сопротивление", "t": "Неуплата штрафа", "s": "Штраф не оплачен в срок 60 дней", "san": "Штраф вдвойне, арест до 15 сут.", "who": "Мировой судья", "fr": "★★★", "when": "Штраф по КоАП не оплачен вовремя"}, {"n": "ст. 19.15.1", "g": "Документы и регистрация", "t": "Проживание без регистрации", "s": "Живёт без временной или постоянной прописки", "san": "Штраф 2–3 тыс. (МСК и СПб — 3–5 тыс.)", "who": "Полиция", "fr": "★★★", "when": "Гражданин живёт не по месту регистрации"}, {"n": "ст. 19.27", "g": "Документы и регистрация", "t": "Поддельная регистрация", "s": "Фиктивная регистрация иностранца или гражданина", "san": "Штраф 100–500 тыс.", "who": "Мировой судья", "fr": "★★", "when": "«Резиновая» квартира"}], "cases": [{"g": "Насилие", "rows": [{"no": 1, "sit": "Труп без видимых признаков насилия", "art": "ст. 105 УК (проверка)", "com": "Осмотр места, трупа, поиск следов; решение о возбуждении по результатам СМЭ"}, {"no": 2, "sit": "Избиение с переломом", "art": "ст. 111, 112 УК", "com": "Тяжесть определяет судебно-медицинская экспертиза, не заявитель"}, {"no": 3, "sit": "Синяки, ссадины после драки", "art": "ст. 115, 116.1 УК; ст. 6.1.1 КоАП", "com": "Проверка «лица, ранее наказанного за побои» — тогда УК"}, {"no": 4, "sit": "Угрожал ножом: «убью»", "art": "ст. 119 УК", "com": "Важно: угроза должна быть реальной, а не бытовой фразой"}, {"no": 5, "sit": "Жена заявляет о систематических побоях", "art": "ст. 117, 116.1 УК; ст. 6.1.1 КоАП", "com": "Собрать историю обращений, фотографии, медкарты"}, {"no": 6, "sit": "Группа избила прохожего", "art": "ст. 111–113 УК; ст. 213 УК", "com": "Квалификация: состав по вреду и по мотиву"}, {"no": 7, "sit": "Ударил по лицу при задержании", "art": "ст. 318 УК", "com": "Сопротивление превращается в преступление против власти"}]}, {"g": "Собственность", "rows": [{"no": 8, "sit": "Обратился о краже телефона", "art": "ст. 158 УК", "com": "Отработать IMEI, скупки, камеры у подъезда"}, {"no": 9, "sit": "Взломали квартиру, пропали деньги", "art": "ст. 158 ч. 3 УК", "com": "Следы взлома — часть 3 (незаконное проникновение)"}, {"no": 10, "sit": "Грабёж: вырвал сумку на глазах", "art": "ст. 161 УК", "com": "Отличие от кражи — открытость действий"}, {"no": 11, "sit": "Угрожали и отняли телефон", "art": "ст. 162 УК", "com": "Насилие, опасное для жизни — часть 2 и выше"}, {"no": 12, "sit": "Заставляют «отдать долг» с угрозами", "art": "ст. 163 УК", "com": "Важно: требование не должно иметь законных оснований"}, {"no": 13, "sit": "Скупил краденые телефоны", "art": "ст. 175 УК", "com": "Отработать точки сбыта, анализировать айпи-локации"}, {"no": 14, "sit": "Угнал машину «покататься»", "art": "ст. 166 УК", "com": "Без цели хищения; иначе 158"}, {"no": 15, "sit": "Дали в долг и не вернули", "art": "— не преступление", "com": "Гражданско-правовые отношения — иск в суд, не 159 УК"}]}, {"g": "Наркотики и оружие", "rows": [{"no": 16, "sit": "«Закладка» с героином", "art": "ст. 228.1 УК", "com": "Фиксация тайника: фото, видео, изъятие при получении"}, {"no": 17, "sit": "Нашёл у задержанного свёрток", "art": "ст. 228 УК", "com": "Крупный размер — по Постановлению 1002; вес имеет значение"}, {"no": 18, "sit": "Задержанный сдал наркотики сам", "art": "освобождение от ст. 228 УК", "com": "Важно: добровольная сдача ДО задержания, а не при нём"}, {"no": 19, "sit": "Нашёл самодельный обрез в доме", "art": "ст. 222, 223 УК", "com": "Экспертиза оружия, история происхождения"}, {"no": 20, "sit": "Перевозил оружие без разрешения", "art": "ст. 222 УК", "com": "Незаконное ношение — независимо от использования"}, {"no": 21, "sit": "Пьяный курит в подъезде и шумит", "art": "ст. 20.20, 20.21 КоАП", "com": "Разграничить: распитие или только появление в пьяном виде"}]}, {"g": "Общественный порядок", "rows": [{"no": 22, "sit": "Осквернил памятник надписями", "art": "ст. 214 УК", "com": "Вандализм, а не просто порча имущества"}, {"no": 23, "sit": "Драка в баре: избил и грубо нарушил порядок", "art": "ст. 213 УК; ст. 111–112 УК", "com": "Хулиганство идёт в связке с травмами"}, {"no": 24, "sit": "Звонок о «бомбе» в школе", "art": "ст. 207 УК", "com": "Важно: заведомость ложности, источник звонка"}, {"no": 25, "sit": "Пикет без уведомления", "art": "ст. 20.2 КоАП", "com": "Различать одиночные пикеты и собрания"}, {"no": 26, "sit": "Мелкое хулиганство: мат и толчки", "art": "ст. 20.1 КоАП", "com": "Не переросло в ст. 213 УК — нет грубого нарушения"}, {"no": 27, "sit": "Оскорбил сотрудника публично", "art": "ст. 319 УК; ст. 5.61 КоАП", "com": "319 — только за публичное оскорбление сотрудника"}]}, {"g": "Сопротивление и правосудие", "rows": [{"no": 28, "sit": "Схватил за руку при задержании", "art": "ст. 19.3 КоАП", "com": "Сопротивление без насилия к сотруднику"}, {"no": 29, "sit": "Напал на наряд с ножом", "art": "ст. 317 УК", "com": "Особо тяжкое, повреждения сотруднику — в приоритете"}, {"no": 30, "sit": "Написал заявление на соседа «на всякий случай»", "art": "ст. 306 УК", "com": "Заведомая ложность при мотивировке"}, {"no": 31, "sit": "Свидетель дал ложные показания", "art": "ст. 307 УК", "com": "Состав сужен поправками 2025 г. — уточнять редакцию"}, {"no": 32, "sit": "Разгласил данные следствия", "art": "ст. 310 УК", "com": "Важно: предупреждал ли следователь о недопустимости разглашения"}, {"no": 33, "sit": "Побег из-под конвоя", "art": "ст. 313 УК", "com": "Внимание на обстоятельства: часть 1 или квалифицированный"}]}, {"g": "Семья и должностные", "rows": [{"no": 34, "sit": "Не платит алименты свыше 2 месяцев после взыскания", "art": "ст. 157 УК", "com": "Проверить, взыскание было судебным актом"}, {"no": 35, "sit": "Отец не приходит в школу, дом в антисанитарии", "art": "ст. 5.35 КоАП", "com": "Передать в КДН и ЗП, оповестить опеку"}, {"no": 36, "sit": "Инспектор требует деньги за «решение»", "art": "ст. 290 УК", "com": "Доказательства: аудио, передача в присутствии понятых"}, {"no": 37, "sit": "Предлагает взятку при проверке", "art": "ст. 291 УК", "com": "Действия по схеме: фиксировать, докладывать, не вступать"}, {"no": 38, "sit": "Поддельная справка о регистрации", "art": "ст. 327 УК; ст. 19.27 КоАП", "com": "Проверить, кто изготовил: продавец, «помощник»"}]}]};
+const CAT = {"Особо тяжкое": "cat-worst", "Тяжкое": "cat-hard", "Средней тяжести": "cat-mid", "Небольшой тяжести": "cat-light"};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let q = "", cat = "all";
+
+function hl(s){
+  s = esc(s);
+  if(q.length >= 2){
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','gi');
+    s = s.replace(re,'<mark>$1</mark>');
+  }
+  return s;
+}
+const match = s => !q || s.toLowerCase().includes(q);
+
+function cardUK(a){
+  const hidden = !(match(a.n+' '+a.t+' '+a.s+' '+a.san+' '+a.when+' '+a.g) && (cat==='all'||a.cat===cat));
+  return `<div class="card" data-h="${hidden?1:0}">
+    <div class="head"><span class="num">${hl(a.n)}</span><span class="title">${hl(a.t)}</span>
+      <span class="tag ${CAT[a.cat]}">${a.cat}</span></div>
+    <p>${hl(a.s)}</p>
+    <div class="san"><b>Санкция (макс):</b> ${hl(a.san)} &nbsp;·&nbsp; <span class="stars">${a.fr}</span></div>
+    <div class="when"><b>Когда:</b> ${hl(a.when)}</div>
+  </div>`;
+}
+function cardKOAP(a){
+  const hidden = !(match(a.n+' '+a.t+' '+a.s+' '+a.san+' '+a.when+' '+a.g) && (cat==='all'||a.cat===cat));
+  return `<div class="card" data-h="${hidden?1:0}">
+    <div class="head"><span class="num">${hl(a.n)}</span><span class="title">${hl(a.t)}</span></div>
+    <p>${hl(a.s)}</p>
+    <div class="san"><b>Санкция:</b> ${hl(a.san)} &nbsp;·&nbsp; <span class="stars">${a.fr}</span></div>
+    <div class="who"><b>Кто рассматривает:</b> ${hl(a.who)}</div>
+    <div class="when"><b>Когда:</b> ${hl(a.when)}</div>
+  </div>`;
+}
+function caseRow(r){
+  const hidden = !(match(r.sit+' '+r.art+' '+r.com));
+  return `<tr data-h="${hidden?1:0}">
+    <td class="no">${r.no}</td>
+    <td>${hl(r.sit)}</td>
+    <td class="art">${hl(r.art)}</td>
+    <td class="com">${hl(r.com)}</td>
+  </tr>`;
+}
+
+function groupsHTML(rows, renderer, keyFn){
+  const byG = {};
+  rows.forEach(r=>{ const k = keyFn(r); (byG[k] = byG[k]||[]).push(r); });
+  return Object.entries(byG).map(([g,rs])=>`
+    <details class="group" open>
+      <summary><span class="arrow">▸</span>${esc(g)}<span class="n">${rs.length} ст.</span></summary>
+      <div class="cards">${rs.map(renderer).join('')}</div>
+    </details>`).join('');
+}
+
+function render(){
+  document.getElementById('uk-groups').innerHTML   = groupsHTML(DATA.uk,   cardUK,   a=>a.g);
+  document.getElementById('koap-groups').innerHTML = groupsHTML(DATA.koap, cardKOAP, a=>a.g);
+  document.getElementById('cases-groups').innerHTML = DATA.cases.map(gr=>{
+    const rows = gr.rows.map(caseRow).join('');
+    const vis = gr.rows.filter(r=>match(r.sit+' '+r.art+' '+r.com)).length;
+    return `<details class="group" open data-h="${vis?0:1}">
+      <summary><span class="arrow">▸</span>${esc(gr.g)}<span class="n">${vis} из ${gr.rows.length}</span></summary>
+      <div style="overflow-x:auto;padding:0 4px 6px"><table class="cases">
+        <thead><tr><th>№</th><th>Ситуация</th><th>Статьи</th><th>Комментарий</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+    </details>`;
+  }).join('');
+  applyCounts();
+}
+function applyCounts(){
+  const vis = sel => [...document.querySelectorAll(sel)].filter(e=>e.dataset.h!=='1').length;
+  document.getElementById('cnt-uk').textContent   = vis('#uk-groups .card') + ' статей';
+  document.getElementById('cnt-koap').textContent = vis('#koap-groups .card') + ' статей';
+  document.getElementById('cnt-cases').textContent = vis('#cases-groups tr[data-h]') + ' случаев';
+  const any = vis('.card') + vis('#cases-groups tr[data-h]');
+  document.getElementById('empty').classList.toggle('show', any===0);
+  document.querySelectorAll('details.group').forEach(d=>{
+    const inner = d.querySelectorAll('.card,tr[data-h]');
+    if(inner.length) d.dataset.h = [...inner].every(e=>e.dataset.h==='1') ? '1':'0';
+  });
+}
+
+const qi = document.getElementById('q');
+let tmr;
+qi.addEventListener('input', ()=>{
+  clearTimeout(tmr);
+  tmr = setTimeout(()=>{ q = qi.value.trim().toLowerCase(); render(); }, 120);
+});
+document.getElementById('filters').addEventListener('click', e=>{
+  const chip = e.target.closest('.chip'); if(!chip) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  chip.classList.add('on'); cat = chip.dataset.cat; render();
+});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active')); a.classList.add('active');
+}));
+
+render();
+</script>
+</body>
+</html>
